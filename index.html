@@ -1,104 +1,91 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="LMAX.TJ">
-<title>LMAX.TJ: телефоны под заказ</title>
-<script>
-// ===== ВАШИ КОНТАКТЫ: впишите между кавычками =====
-const WHATSAPP = "";   // только цифры, начиная с 992
-const EMAIL = "";      // ваш email
-// ==================================================
-</script>
+<meta name="apple-mobile-web-app-capable" content="yes"><title>LMAX.TJ: телефоны</title>
 <style>
-body{margin:0;background:#000;color:#f5f5f7;font:16px -apple-system,sans-serif}
-main{max-width:480px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 20px 100px}
-a{color:inherit;text-decoration:none}h1{font-size:30px;margin:16px 0}h3{font-size:14px;color:#d8c29a;margin:20px 0 8px}
-button,input{font:inherit;color:inherit;min-height:46px;border:1px solid #2c2c2e;border-radius:12px;background:none}
-input{box-sizing:border-box;width:100%;padding:0 14px;margin-top:10px}
-button.on{border-color:#d8c29a;background:#1c1c1e}
-.r{display:flex;flex-wrap:wrap;gap:8px}.r>button{flex:1;padding:0 10px}
-.it{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #222}.it span{flex:1}
-.ph{width:40px;height:76px;border:2px solid #77777d;border-radius:10px;background:linear-gradient(150deg,#3b4866,#0c0f16)}
-.big{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:27px;background:#f5f5f7;color:#000;font-weight:600}
-.m{color:#8e8e93;font-size:14px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#000;border-top:1px solid #222;padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;max-width:120px;text-align:center;padding:16px 2px;font-size:13px}
-</style>
-</head>
-<body>
-<main id="app"></main><nav id="nav"></nav>
+:root{color-scheme:dark;--b:#1668ff}body{margin:0;background:#03050c;color:#fff;font:16px -apple-system,sans-serif}
+main{max-width:460px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 120px}
+header{text-align:center;padding:10px 0 18px;background:radial-gradient(closest-side,#1668ff55,transparent)}h1{font-size:28px;margin:8px 0}
+p,.m{color:#a9b8d8}a{color:#5cc4ff}
+button,input,select,textarea,.btn{font:inherit;color:#fff;box-sizing:border-box}
+input,select,textarea{width:100%;margin:5px 0;padding:13px;border-radius:16px;border:1px solid #1668ff66;background:#081026}
+.btn{display:block;width:100%;margin:10px 0 0;padding:14px;border:0;border-radius:30px;background:linear-gradient(90deg,#0b46d9,var(--b),#0b46d9);background-size:200%;font-weight:700;text-align:center;text-decoration:none;box-shadow:0 6px 22px #1668ff77;animation:run 3s linear infinite;transition:transform .3s}
+.btn:active{transform:scale(.93)}@keyframes run{to{background-position:200%}}
+.card{margin:0 0 18px;padding:14px;border-radius:32px;background:#081026;border:1px solid #1668ff66;animation:up .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes up{from{opacity:0;transform:translateY(40px) scale(.93)}}
+.pics{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px}.pics img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;background:#000;scroll-snap-align:center}
+h3{margin:10px 0 4px;font-size:21px}.price{font-size:22px;font-weight:700;color:#5cc4ff}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:430px;margin:auto;display:flex;padding:6px;border-radius:40px;background:#0b1530dd;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+nav a{position:relative;flex:1;text-align:center;padding:15px 0;color:#fff;text-decoration:none;font-size:14px;font-weight:600}
+#d{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:30px;background:var(--b);transition:translate .5s cubic-bezier(.3,1.6,.5,1)}
+.lang{float:right;background:none;border:1px solid #1668ff;border-radius:20px;padding:6px 12px}
+</style></head><body><main id="app"></main><nav><span id="d"></span><a href="#"></a><a href="#order"></a><a href="#seller"></a></nav>
 <script>
-const TJ={"Каталог":"Феҳрист","Мои заказы":"Фармоишҳо","Продавец":"Фурӯшанда","Условия":"Шартҳо","Телефоны под заказ":"Телефонҳо бо фармоиш","Поиск модели":"Ҷустуҷӯи модел","Все":"Ҳама","Аксессуары":"Лавозимот","Хиты продаж":"Серхаридор","Избранное":"Дӯстдошта","Память":"Хотира","Цвет":"Ранг","Состояние":"Ҳолат","Новый":"Нав","Б/у":"Истифодашуда","SIM-карта":"Сим-корт","Работает":"Кор мекунад","Только Wi-Fi":"Танҳо Wi-Fi","Растаможка":"Растаможка","Есть":"Ҳаст","Нет":"Нест","Вид SIM":"Намуди SIM","Одна":"Як","Две":"Ду","Батарея":"Батарея","80% и выше":"80% ва боло","90% и выше":"90% ва боло","Не важно":"Фарқ надорад","Внешний вид":"Намуди зоҳирӣ","Как новый":"Мисли нав","Мелкие царапины":"Харошиданҳои майда","Заметные следы":"Осори намоён","Комплект":"Маҷмӯа","Коробка":"Қуттӣ","Зарядка":"Заряддиҳанда","Только телефон":"Танҳо телефон","Гарантия":"Кафолат","Нужна":"Лозим","Чёрный":"Сиёҳ","Белый":"Сафед","Синий":"Кабуд","Ваш бюджет, сомони":"Буҷаи шумо, сомонӣ","Продолжить":"Давом додан","Ваша заявка":"Дархости шумо","Ваше имя":"Номи шумо","Ваш номер телефона":"Рақами телефони шумо","Отправить в WhatsApp":"Ба WhatsApp фиристодан","Отправить на email":"Ба email фиристодан","Поделиться":"Мубодила","Модель":"Модел","Бюджет":"Буҷа","Заказ":"Фармоиш","Имя":"Ном","Телефон":"Телефон","Пока пусто":"Ҳоло холӣ аст","Ничего не найдено":"Ҳеҷ чиз ёфт нашуд","Заполните имя, телефон и бюджет":"Ном, телефон ва буҷаро нависед","Статус уточняйте у продавца":"Ҳолати фармоишро аз фурӯшанда пурсед","Написать в WhatsApp":"Ба WhatsApp навиштан","До отправки пришлём фото и видео телефона":"Пеш аз фиристодан акс ва видеои телефонро мефиристем","Возврат только при дефекте":"Бозгашт танҳо ҳангоми нуқсон","Отправьте заявку, мы подтвердим цену и срок":"Дархост фиристед, мо нарх ва мӯҳлатро тасдиқ мекунем","Предоплату и гарантию уточняйте у продавца":"Пешпардохт ва кафолатро аз фурӯшанда пурсед","Чехол":"Ғилоф","Защитное стекло":"Шишаи муҳофизатӣ"};
-const P=[];
-const add=(c,list,hit)=>list.forEach(n=>P.push({n,c,hit:hit.includes(n)}));
-add("iPhone",["iPhone 16 Pro Max","iPhone 16","iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15","iPhone 14 Pro","iPhone 14","iPhone 13 Pro","iPhone 13","iPhone 12","iPhone 11","iPhone XS","iPhone XR","iPhone X","iPhone 8","iPhone 7","iPhone 6s","iPhone 5s","iPhone 5"],["iPhone 15 Pro","iPhone 13","iPhone 11"]);
-add("Samsung",["Galaxy S25 Ultra","Galaxy S24 Ultra","Galaxy S24","Galaxy S23","Galaxy S22","Galaxy A55","Galaxy A35","Galaxy A15"],["Galaxy S24","Galaxy A55"]);
-add("Аксессуары",["Чехол","Защитное стекло","Зарядка"],[]);
-const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let lang=load("lang")=="tj"?"tj":"ru",cat="Все",q="",sel={},budget="";
-const t=s=>lang=="tj"&&TJ[s]||s;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
-const list=a=>a.length?a.map(p=>`<a class="it" href="#p${P.indexOf(p)}"><i class="ph"></i><span>${t(p.n)}</span><b>›</b></a>`).join(""):`<p class="m">${t("Пока пусто")}</p>`;
-function results(){
- const a=P.filter(p=>(cat=="Все"||p.c==cat)&&(p.n+" "+t(p.n)).toLowerCase().includes(q.toLowerCase()));
- const hits=!q&&cat=="Все";
- $("#res").innerHTML=(hits?`<h3>${t("Хиты продаж")}</h3>`+list(a.filter(p=>p.hit)):"")+(a.length?list(hits?a.filter(p=>!p.hit):a):`<p class="m">${t("Ничего не найдено")}</p>`);
+const URL_="https://eonhhxdsnjlfjxcrxhnr.supabase.co",KEY="sb_publishable_xYvNB6iXOCzkbXj6l3qERg_rg09dRGW";
+const WHATSAPP="992111136231";
+const TJ={"В наличии":"Мавҷуд","Под заказ":"Бо фармоиш","Продавец":"Фурӯшанда","Заказать":"Фармоиш додан","Телефоны в Душанбе":"Телефонҳо дар Душанбе","Пока пусто":"Ҳоло холӣ аст","Память":"Хотира","Цвет":"Ранг","Состояние":"Ҳолат","Батарея":"Батарея","Растаможка":"Растаможка","Коробка":"Қуттӣ","Документы":"Ҳуҷҷатҳо","Подарки":"Тӯҳфаҳо","Описание":"Тавсиф","Есть":"Ҳаст","Нет":"Нест","Ваш бюджет, сомони":"Буҷаи шумо, сомонӣ","Нужна другая модель":"Модели дигар лозим","Модель":"Модел","Возврат только при дефекте":"Бозгашт танҳо ҳангоми нуқсон"};
+let lang="ru",token="",rows=[],edit=null;
+try{lang=localStorage.lang||"ru";token=localStorage.token||""}catch(e){}
+const t=s=>lang=="tj"&&TJ[s]||s,$=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const keep=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+async function api(path,o={}){
+ const h={apikey:KEY,...o.headers};if(token)h.Authorization="Bearer "+token;
+ const r=await fetch(URL_+path,{...o,headers:h});
+ if(r.status==401&&token){token="";keep("token","");throw Error("Войдите заново")}
+ const x=await r.text();if(!r.ok)throw Error(x);return x?JSON.parse(x):null;
 }
-function options(p){
- if(p.c=="Аксессуары")return[];
- const used=sel["Состояние"]=="Б/у";
- return[["Память",["64 ГБ","128 ГБ","256 ГБ","512 ГБ","1 ТБ"]],["Цвет",["Чёрный","Белый","Синий"]],["Состояние",["Новый","Б/у"]],["SIM-карта",["Работает","Только Wi-Fi"]],["Растаможка",["Есть","Нет"]],["Вид SIM",["Одна","Две","eSIM"]],...(used?[["Батарея",["80% и выше","90% и выше","Не важно"]],["Внешний вид",["Как новый","Мелкие царапины","Заметные следы"]]]:[]),["Комплект",["Коробка","Зарядка","Только телефон"]],["Гарантия",["Нужна","Не важно"]]];
+const load=async()=>rows=await api("/rest/v1/shop_phones?select=*&order=created_at.desc");
+const yes=v=>v?"Есть":"Нет";
+const specs=p=>[["Память",p.memory],["Цвет",p.color],["Состояние",p.state],["Батарея",p.battery&&p.battery+"%"],["SIM",p.sim],["Растаможка",p.customs],["Коробка",p.kind=="stock"&&yes(p.box)],["Документы",p.kind=="stock"&&yes(p.docs)],["Подарки",p.gifts],["Описание",p.notes]].filter(x=>x[1]);
+const price=p=>p.price?(p.kind=="order"?"от ":"")+p.price+" сомони":"Цена по запросу";
+const pics=p=>(p.photos||[]).length?`<div class="pics">${p.photos.map(u=>`<img src="${esc(u)}" alt="${esc(p.model)}" loading="lazy">`).join("")}</div>`:"";
+const card=p=>`<article class="card">${pics(p)}<h3>${esc(p.model)}</h3><div class="price">${esc(price(p))}</div>${specs(p).map(([k,v])=>`<div><span class="m">${t(k)}:</span> ${esc(t(v))}</div>`).join("")}${p.kind=="stock"?`<button class="btn" data-buy="${p.id}">${t("Заказать")}</button>`:`<a class="btn" href="#o${p.id}">${t("Заказать")}</a>`}</article>`;
+const sel=(id,label,a,v)=>`<select id="${id}" aria-label="${label}"><option value="">${t(label)}</option>${a.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("")}</select>`;
+const inp=(id,label,v,type="text")=>`<input id="${id}" type="${type}" placeholder="${t(label)}" aria-label="${label}" value="${esc(v)}">`;
+const MEM=["64 ГБ","128 ГБ","256 ГБ","512 ГБ","1 ТБ"],STATE=["Новый","Б/у"],SIM=["SIM работает","Только Wi-Fi","eSIM"],CUS=["Растаможен","Не растаможен"];
+const wa=a=>location.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(["Здравствуйте! Заказ L-"+String(Date.now()).slice(-6),...a.filter(x=>x[1]).map(x=>x[0]+": "+x[1])].join("\n"));
+function form(){
+ const p=edit||{kind:"stock"};
+ return `<h1>${edit?"Изменить":"+ Добавить телефон"}</h1><div class="card"><select id="kind"><option value="stock">В наличии</option><option value="order" ${p.kind=="order"?"selected":""}>Под заказ</option></select>${inp("model","Модель, например iPhone 11",p.model)}${inp("price","Цена, сомони",p.price,"number")}${sel("memory","Память",MEM,p.memory)}${inp("color","Цвет",p.color)}${sel("state","Состояние",STATE,p.state)}${inp("battery","Батарея %",p.battery,"number")}${sel("sim","SIM",SIM,p.sim)}${sel("customs","Растаможка",CUS,p.customs)}<label><input type="checkbox" id="box" style="width:auto" ${p.box?"checked":""}> Коробка</label> <label><input type="checkbox" id="docs" style="width:auto" ${p.docs?"checked":""}> Документы</label>${inp("gifts","Подарки: чехол, наушники…",p.gifts)}<textarea id="notes" placeholder="Дефекты, комплект, срок доставки">${esc(p.notes)}</textarea><p>Фото, до 5 (новые заменят старые):</p><input type="file" id="files" accept="image/*" multiple><button class="btn" id="save">Сохранить</button>${edit?'<button class="btn" id="cancel">Отмена</button>':""}</div>`+rows.map(x=>`<div class="card"><b>${esc(x.model)}</b> · ${esc(price(x))}${x.sold?" · ПРОДАНО":""}<button class="btn" data-edit="${x.id}">Изменить</button><button class="btn" data-sold="${x.id}">${x.sold?"Вернуть в продажу":"Продано"}</button><button class="btn" data-del="${x.id}">Удалить</button></div>`).join("")+'<button class="btn" id="out">Выйти</button>';
 }
-function show(){
- const h=location.hash.slice(1),app=$("#app"),m=h.match(/^p(\d+)$/),o=h.match(/^o(\d+)$/),p=P[(m||o||[])[1]];
- const top=`<div class="r" style="align-items:center"><b style="flex:1;letter-spacing:4px">LMAX.TJ</b>${["ru","tj"].map(l=>`<button data-l="${l}" class="${l==lang?"on":""}">${l.toUpperCase()}</button>`).join("")}</div>`;
- $("#nav").innerHTML=[["","Каталог"],["fav","Избранное"],["orders","Мои заказы"],["seller","Продавец"],["terms","Условия"]].map(([a,b])=>`<a href="#${a}" style="color:${h==a?"#d8c29a":"#8e8e93"}">${t(b)}</a>`).join("");
- let s="";
- if(p&&m){
-  const fav=load("fav").includes(p.n);
-  s=`<a class="m" href="#">‹ ${t("Каталог")}</a><h1>${t(p.n)}</h1><div class="r"><button id="fav" class="${fav?"on":""}">♡ ${t("Избранное")}</button><button id="share">${t("Поделиться")}</button></div>`+
-  options(p).map(([k,v])=>{if(!v.includes(sel[k]))sel[k]=v[0];return`<h3>${t(k)}</h3><div class="r">${v.map(x=>`<button data-k="${k}" data-v="${x}" class="${sel[k]==x?"on":""}">${t(x)}</button>`).join("")}</div>`}).join("")+
-  `<p class="m">${t("До отправки пришлём фото и видео телефона")}</p><input id="budget" inputmode="numeric" placeholder="${t("Ваш бюджет, сомони")}" value="${esc(budget)}"><button class="big" id="next">${t("Продолжить")}</button>`;
- }else if(p&&o){
-  s=`<a class="m" href="#p${o[1]}">‹ ${t(p.n)}</a><h1>${t("Ваша заявка")}</h1>`+summary(p).map(([k,v])=>`<div class="it m"><span>${t(k)}</span><b>${esc(t(v))}</b></div>`).join("")+
-  `<input id="name" placeholder="${t("Ваше имя")}"><input id="tel" type="tel" placeholder="${t("Ваш номер телефона")}"><button class="big" data-send="wa">${t("Отправить в WhatsApp")}</button>${EMAIL?`<button class="big" data-send="mail">${t("Отправить на email")}</button>`:""}`;
- }else if(h=="fav")s=`<h1>${t("Избранное")}</h1>`+list(P.filter(x=>load("fav").includes(x.n)));
- else if(h=="orders"){const a=load("orders");s=`<h1>${t("Мои заказы")}</h1>`+(a.length?a.map(x=>`<div class="it"><span>${esc(x.id)} · ${esc(t(x.n))}<br><small class="m">${t("Статус уточняйте у продавца")}</small></span></div>`).join(""):`<p class="m">${t("Пока пусто")}</p>`)}
- else if(h=="seller")s=`<h1>${t("Продавец")}</h1><a href="https://wa.me/${WHATSAPP}"><button class="big">${t("Написать в WhatsApp")}</button></a>${WHATSAPP?`<p><a href="tel:+${WHATSAPP}">+${WHATSAPP}</a></p>`:""}${EMAIL?`<p><a href="mailto:${EMAIL}">${EMAIL}</a></p>`:""}`;
- else if(h=="terms")s=`<h1>${t("Условия")}</h1>`+["Отправьте заявку, мы подтвердим цену и срок","До отправки пришлём фото и видео телефона","Возврат только при дефекте","Предоплату и гарантию уточняйте у продавца"].map(x=>`<div class="it">${t(x)}</div>`).join("");
- else s=`<h1>${t("Телефоны под заказ")}</h1><input id="q" placeholder="${t("Поиск модели")}" value="${esc(q)}"><div class="r" style="margin-top:10px">${["Все","iPhone","Samsung","Аксессуары"].map(c=>`<button data-c="${c}" class="${c==cat?"on":""}">${t(c)}</button>`).join("")}</div><div id="res"></div>`;
- app.innerHTML=top+s;
- if($("#res"))results();
+async function show(){
+ const h=location.hash.slice(1),i={order:1,seller:2}[h]??(h[0]=="o"?1:0);
+ $("#d").style.translate=i*100+"% 0";document.querySelectorAll("nav a").forEach((a,n)=>a.textContent=t(["В наличии","Под заказ","Продавец"][n]));
+ const top=`<button class="lang" id="lang">${lang=="ru"?"TJ":"RU"}</button><header><b style="letter-spacing:5px;color:#5cc4ff">LMAX.TJ</b><h1>${t("Телефоны в Душанбе")}</h1></header>`;
+ if(h=="admin"){app.innerHTML=token?form():`<h1>Вход для продавца</h1>${inp("email","Email","","email")}${inp("pass","Пароль","","password")}<button class="btn" id="login">Войти</button>`;return}
+ if(h=="seller"){app.innerHTML=top+`<div class="card"><h3>${t("Продавец")}</h3><p>Instagram: lmax.tj<br>WhatsApp: +${WHATSAPP}<br>${t("Возврат только при дефекте")}</p><a class="btn" href="https://wa.me/${WHATSAPP}">WhatsApp</a></div><p><a href="#admin">Вход для продавца</a></p>`;return}
+ if(h[0]=="o"&&h!="order"){const p=rows.find(x=>"o"+x.id==h)||{model:""};
+  app.innerHTML=top+`<div class="card"><h3>${t("Под заказ")}</h3>${inp("m","Модель",p.model)}${sel("memory","Память",MEM)}${inp("color","Цвет","")}${sel("state","Состояние",STATE)}${sel("sim","SIM",SIM)}${sel("customs","Растаможка",CUS)}${inp("budget","Ваш бюджет, сомони","","number")}<button class="btn" id="send">${t("Заказать")}</button></div>`;return}
+ const a=rows.filter(p=>!p.sold&&p.kind==(h=="order"?"order":"stock"));
+ app.innerHTML=top+(h=="order"?`<a class="btn" href="#o0" style="margin:0 0 18px">${t("Нужна другая модель")}</a>`:"")+(a.map(card).join("")||`<p>${t("Пока пусто")}</p>`);
 }
-const summary=p=>[["Модель",p.n],...options(p).map(([k])=>[k,sel[k]]),["Бюджет",budget]];
-document.addEventListener("input",e=>{if(e.target.id=="q"){q=e.target.value;results()}if(e.target.id=="budget")budget=e.target.value});
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- const d=b.dataset,y=scrollY,i=location.hash.slice(2),p=P[i];
- if(d.l){lang=d.l;save("lang",lang)}
- else if(d.c)cat=d.c;
- else if(d.k)sel[d.k]=d.v;
- else if(b.id=="fav"){const a=load("fav");save("fav",a.includes(p.n)?a.filter(x=>x!=p.n):[...a,p.n])}
- else if(b.id=="share"){if(navigator.share)navigator.share({title:p.n,url:location.href}).catch(()=>{});return}
- else if(b.id=="next"){location.hash="o"+i;scrollTo(0,0);return}
- else if(d.send){
-  const name=$("#name").value.trim(),tel=$("#tel").value.trim();
-  if(!name||!tel||!budget.trim())return alert(t("Заполните имя, телефон и бюджет"));
-  const id="L-"+String(Date.now()).slice(-6);
-  const text=["Заказ "+id,...summary(p).map(([k,v])=>k+": "+v),"Имя: "+name,"Телефон: "+tel].join("\n");
-  save("orders",[{id,n:p.n},...load("orders")]);
-  location.href=d.send=="wa"?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`:`mailto:${EMAIL}?subject=${encodeURIComponent("Заказ "+id)}&body=${encodeURIComponent(text)}`;
-  return;
- }else return;
- show();scrollTo(0,y);
+const shrink=async f=>{const i=await createImageBitmap(f),k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.8))};
+const send=(path,method,body)=>api(path,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+const val=id=>$("#"+id).value.trim();
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ try{
+  if(b.id=="lang"){lang=lang=="ru"?"tj":"ru";keep("lang",lang)}
+  else if(d.buy){const p=rows.find(x=>x.id==d.buy);return wa([["Телефон",p.model],["Цена",price(p)],...specs(p)])}
+  else if(b.id=="send")return wa([["Под заказ",val("m")],["Память",val("memory")],["Цвет",val("color")],["Состояние",val("state")],["SIM",val("sim")],["Растаможка",val("customs")],["Бюджет",val("budget")]]);
+  else if(b.id=="login"){const r=await send("/auth/v1/token?grant_type=password","POST",{email:val("email"),password:$("#pass").value});token=r.access_token;keep("token",token)}
+  else if(b.id=="out"){token="";keep("token","")}
+  else if(b.id=="cancel")edit=null;
+  else if(d.edit){edit=rows.find(x=>x.id==d.edit);show();scrollTo(0,0);return}
+  else if(d.sold){await send("/rest/v1/shop_phones?id=eq."+d.sold,"PATCH",{sold:!rows.find(x=>x.id==d.sold).sold});await load()}
+  else if(d.del){if(!confirm("Удалить телефон?"))return;await api("/rest/v1/shop_phones?id=eq."+d.del,{method:"DELETE"});await load()}
+  else if(b.id=="save"){
+   if(!val("model"))return alert("Напишите модель");b.disabled=true;b.textContent="Сохраняю…";
+   const o={};for(const k of["kind","model","color","memory","state","sim","customs","gifts","notes"])o[k]=val(k)||null;
+   o.price=val("price")||null;o.battery=val("battery")?parseInt(val("battery")):null;o.box=$("#box").checked;o.docs=$("#docs").checked;
+   const files=[...$("#files").files].slice(0,5);
+   if(files.length){o.photos=[];for(const f of files){const n=crypto.getRandomValues(new Uint32Array(2)).join("-")+".jpg";await api("/storage/v1/object/shop-photos/"+n,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:await shrink(f)});o.photos.push(URL_+"/storage/v1/object/public/shop-photos/"+n)}}
+   await send("/rest/v1/shop_phones"+(edit?"?id=eq."+edit.id:""),edit?"PATCH":"POST",o);edit=null;await load();alert("Сохранено");scrollTo(0,0)
+  }else return;
+  show();
+ }catch(x){alert("Ошибка: "+x.message);b.disabled=false;if(b.id=="save")b.textContent="Сохранить";if(!token)show()}
 });
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});
-show();
-</script>
-</body>
-</html>
+app.textContent="Загрузка…";
+load().catch(e=>{token="";keep("token","");return load()}).then(show).catch(e=>{show();app.insertAdjacentHTML("beforeend","<p>Не удалось загрузить телефоны. Проверьте интернет и обновите страницу.</p>")});
+</script></body></html>
